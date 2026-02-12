@@ -1,17 +1,161 @@
 ---
-
+import '../styles/global.css';
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Will you be my valentine?</title>
+  </head>
+  <body>
+    <div id="app" class="-mt-16 flex h-screen flex-col items-center justify-center">
+      <!-- Initial state -->
+      <div id="initial-state">
+        <img
+          id="bear-img"
+          class="h-[200px]"
+          src="https://gifdb.com/images/high/cute-love-bear-roses-ou7zho5oosxnpo6k.gif"
+          alt="Cute bear"
+        />
+        <h1 class="my-4 text-4xl">Will you be my Valentine?</h1>
+        <div class="flex items-center">
+          <button
+            id="yes-btn"
+            class="mr-4 rounded bg-green-500 px-4 py-2 font-bold text-white hover:bg-green-700"
+            style="font-size: 16px;"
+            type="button"
+          >
+            Yes
+          </button>
+          <button
+            id="no-btn"
+            class="rounded bg-red-500 px-4 py-2 font-bold text-white hover:bg-red-700 transition-all duration-200"
+            type="button"
+          >
+            No
+          </button>
+        </div>
+      </div>
+
+      <!-- Success state (hidden by default) -->
+      <div id="success-state" class="hidden">
+        <img 
+          src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" 
+          alt="Bear kiss"
+        />
+        <div class="my-4 text-4xl font-bold">WOOOOOO!!! I love you pookie!! ;))</div>
+      </div>
+    </div>
+
+    <script>
+      // State
+      let noCount = 0;
+      let yesPressed = false;
+      let isRunningAway = false;
+
+      // DOM Elements
+      const app = document.getElementById('app');
+      const initialState = document.getElementById('initial-state');
+      const successState = document.getElementById('success-state');
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const bearImg = document.getElementById('bear-img');
+
+      // Phrases for the "No" button
+      const phrases = [
+        "No",
+        "Are you sure?",
+        "What if I asked really nicely?",
+        "Pretty please",
+        "With a chocolate rice cake on top",
+        "What about a matcha frostie",
+        "PLEASE POOKIE",
+        "But :*(",
+        "I am going to die",
+        "Yep im dead",
+        "ok ur talking to nathan's ghost",
+        "please babe",
+        ":(((",
+        "PRETTY PLEASE",
+        "Estoy muerto",
+        "No :(",
+      ];
+
+      // Get the appropriate text for the "No" button
+      const getNoButtonText = () => {
+        return phrases[Math.min(noCount, phrases.length - 1)];
+      };
+
+      // Move button to random position
+      const moveButtonRandomly = () => {
+        const container = document.querySelector('.flex.items-center');
+        const containerRect = container.getBoundingClientRect();
+        const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+        
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+        
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = `${randomX}px`;
+        noBtn.style.top = `${randomY}px`;
+        noBtn.style.zIndex = '1000';
+      };
+
+      // Handle "No" button click
+      const handleNoClick = () => {
+        noCount++;
+        const yesButtonSize = noCount * 20 + 16;
+        yesBtn.style.fontSize = `${yesButtonSize}px`;
+        noBtn.textContent = getNoButtonText();
+        
+        // After 5 clicks, make the button run away from cursor
+        if (noCount >= 5 && !isRunningAway) {
+          isRunningAway = true;
+          noBtn.textContent = "Catch me! 😜";
+        }
+      };
+
+      // Handle mouse enter on "No" button - make it run away
+      const handleNoBtnHover = () => {
+        if (isRunningAway && !yesPressed) {
+          moveButtonRandomly();
+        }
+      };
+
+      // Also try to run away when mouse is near (mousemove on document)
+      const handleMouseMove = (e) => {
+        if (!isRunningAway || yesPressed) return;
+        
+        const rect = noBtn.getBoundingClientRect();
+        const btnCenterX = rect.left + rect.width / 2;
+        const btnCenterY = rect.top + rect.height / 2;
+        const distance = Math.sqrt(
+          Math.pow(e.clientX - btnCenterX, 2) + 
+          Math.pow(e.clientY - btnCenterY, 2)
+        );
+        
+        // If mouse is within 100px of the button, move it
+        if (distance < 100) {
+          moveButtonRandomly();
+        }
+      };
+
+      // Handle "Yes" button click
+      const handleYesClick = () => {
+        yesPressed = true;
+        initialState.classList.add('hidden');
+        successState.classList.remove('hidden');
+      };
+
+      // Add event listeners
+      yesBtn.addEventListener('click', handleYesClick);
+      noBtn.addEventListener('click', handleNoClick);
+      noBtn.addEventListener('mouseenter', handleNoBtnHover);
+      document.addEventListener('mousemove', handleMouseMove);
+    </script>
+  </body>
 </html>

@@ -1,43 +1,74 @@
-# Astro Starter Kit: Minimal
+# Will You Be My Valentine? 💕
 
-```sh
-pnpm create astro@latest -- --template minimal
+Una divertida app de San Valentín migrada de React a Astro.
+
+## 🚀 Deploy en GitHub Pages
+
+Para hacer deploy en GitHub Pages, necesitas configurar un par de cosas:
+
+### 1. Actualizar la configuración de Astro
+
+Edita `astro.config.mjs` y reemplaza `username` con tu nombre de usuario de GitHub:
+
+```javascript
+site: 'https://tuusername.github.io',
+base: '/valentine-day',
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### 2. Actualizar package.json
 
-## 🚀 Project Structure
+Edita `package.json` y reemplaza `username` con tu nombre de usuario:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```json
+"homepage": "https://tuusername.github.io/valentine-day"
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### 3. Configurar GitHub Pages
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. Ve a tu repositorio en GitHub
+2. Ve a **Settings** → **Pages**
+3. En "Source", selecciona "GitHub Actions"
 
-Any static assets, like images, can be placed in the `public/` directory.
+### 4. Hacer push
 
-## 🧞 Commands
+```bash
+git add .
+git commit -m "Prepare for GitHub Pages deploy"
+git push origin main
+```
 
-All commands are run from the root of the project, from a terminal:
+El GitHub Action se ejecutará automáticamente y hará el deploy.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+## 🛠️ Desarrollo local
 
-## 👀 Want to learn more?
+```bash
+# Instalar dependencias
+pnpm install
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+# Iniciar servidor de desarrollo
+pnpm run dev
+
+# Build para producción
+pnpm run build
+
+# Previsualizar build
+pnpm run preview
+```
+
+## ✨ Características
+
+- 💚 Botón "Yes" que crece con cada clic en "No"
+- 🏃 Botón "No" que huye del cursor después de 5 clics
+- 🎭 16 frases diferentes para el botón "No"
+- 🐻 GIFs adorables de ositos
+- 💝 Mensaje de éxito cuando aceptan ser tu Valentine
+
+## 📝 Tecnologías
+
+- [Astro](https://astro.build/) - Framework web
+- [Tailwind CSS](https://tailwindcss.com/) - Estilos
+- Vanilla JavaScript - Interactividad
+
+## 🎨 Original
+
+App original en React por [saurabhnemade](https://github.com/saurabhnemade/will-you-be-my-valentine)

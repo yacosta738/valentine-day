@@ -2,6 +2,7 @@
   "name": "valentine-day",
   "type": "module",
   "version": "0.0.1",
+  "homepage": "https://username.github.io/valentine-day",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -9,6 +10,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.17.1"
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^5.17.1",
+    "tailwindcss": "^4.1.18"
   }
 }
